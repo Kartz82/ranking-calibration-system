@@ -1,0 +1,31 @@
+cat << 'EOF' > .gitignore
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+.venv/
+venv/
+*.pyc
+.env
+
+# Data
+data/raw/
+data/processed/
+reports/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# OS / IDE
+.DS_Store
+.idea/
+.vscode/
+EOF
+
+# Data and Models
+models/*.pkl
+reports/metrics/*.json
+reports/calibration_plots/*.png
+

@@ -1,0 +1,25 @@
+project_name: "ranking-calibration-system"
+version: "1.0.0"
+
+data_params:
+  raw_path: data/processed/real_clicks.csv
+  processed_path: "data/processed/"
+  test_size: 0.2
+  random_state: 42
+
+model_params:
+  # Using Gradient Boosting (Industry standard for tabular ranking)
+  algorithm: "XGBoost"
+  objective: "rank:pairwise" 
+  learning_rate: 0.05
+  max_depth: 6
+
+calibration_params:
+  # Platt Scaling or Isotonic Regression are the two standard paths
+  method: "isotonic" 
+  cv_folds: 5
+
+evaluation_metrics:
+  - "NDCG@10"    # Normalized Discounted Cumulative Gain
+  - "MAP"        # Mean Average Precision
+  - "Expected_Calibration_Error" # ECE (The "Calibration" metric)

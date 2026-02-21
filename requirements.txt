@@ -1,0 +1,9 @@
+cat << 'EOF' > requirements.txt
+pandas
+numpy
+scikit-learn
+matplotlib
+seaborn
+pyyaml
+EOF
+echo "libomp"
